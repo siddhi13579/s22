@@ -1,0 +1,537 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediCare AI - Healthcare Assistant</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f2f8fc;
+      color: #243447;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #087fbd;
+      color: white;
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: bold;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 18px;
+    }
+
+    .hero {
+      padding: 55px 7%;
+      text-align: center;
+      background: linear-gradient(120deg, #dff5ff, #effaff);
+    }
+
+    .hero h1 {
+      font-size: 38px;
+      color: #087fbd;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: auto;
+    }
+
+    .emergency {
+      background: #fff0f0;
+      border-left: 5px solid #dc3545;
+      padding: 15px;
+      margin: 22px auto;
+      max-width: 900px;
+      border-radius: 8px;
+      color: #8c2020;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1000px;
+      margin: 35px auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #087fbd;
+    }
+
+    .chat-box {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px #00000012;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      background: #087fbd;
+      color: white;
+      padding: 18px;
+      font-size: 19px;
+    }
+
+    #chatMessages {
+      height: 430px;
+      overflow-y: auto;
+      padding: 20px;
+      background: #f9fcff;
+    }
+
+    .message {
+      padding: 13px 16px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      max-width: 90%;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .user {
+      background: #d7efff;
+      margin-left: auto;
+    }
+
+    .bot {
+      background: white;
+      border: 1px solid #e1edf5;
+    }
+
+    .chat-input {
+      display: flex;
+      padding: 15px;
+      gap: 10px;
+      border-top: 1px solid #eee;
+    }
+
+    .chat-input input {
+      flex: 1;
+      min-width: 0;
+      padding: 13px;
+      border: 1px solid #cbd9e3;
+      border-radius: 8px;
+      outline: none;
+      font-size: 15px;
+    }
+
+    button {
+      background: #087fbd;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #056493;
+    }
+
+    .quick-questions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      padding: 15px;
+    }
+
+    .quick-questions button {
+      background: #e4f4fc;
+      color: #087fbd;
+      border: 1px solid #b9e2f5;
+      font-size: 13px;
+      padding: 9px 12px;
+    }
+
+    .quick-questions button:hover {
+      background: #cceafa;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+      margin-top: 25px;
+    }
+
+    .feature-card {
+      background: white;
+      padding: 22px;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px #0000000c;
+    }
+
+    .feature-card h3 {
+      color: #087fbd;
+      margin-bottom: 8px;
+    }
+
+    footer {
+      text-align: center;
+      background: #123c55;
+      color: white;
+      padding: 25px;
+      margin-top: 45px;
+    }
+
+    .disclaimer {
+      font-size: 12px;
+      opacity: .85;
+      margin-top: 10px;
+    }
+
+    @media(max-width: 600px) {
+      header {
+        justify-content: center;
+        text-align: center;
+      }
+
+      nav a {
+        margin: 0 7px;
+        font-size: 13px;
+      }
+
+      .hero h1 {
+        font-size: 29px;
+      }
+
+      #chatMessages {
+        height: 400px;
+      }
+
+      .chat-input {
+        padding: 10px;
+      }
+
+      .chat-input button {
+        padding: 10px 13px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">✚ MediCare AI</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#assistant">Assistant</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>Your Personal Healthcare Assistant</h1>
+  <p>
+    Ask health-related questions, understand common symptoms,
+    explore possible causes, and learn about medical tests and care.
+  </p>
+</section>
+
+<div class="emergency">
+  <strong>⚠ Emergency Notice:</strong>
+  If you have sudden vision loss, difficulty breathing, chest pain,
+  stroke symptoms, unconsciousness, or severe bleeding, seek
+  emergency medical help immediately. In India, call 112.
+</div>
+
+<section class="container" id="assistant">
+  <h2 class="section-title">MediCare AI Chat Assistant</h2>
+
+  <div class="chat-box">
+    <div class="chat-header">
+      ✚ Healthcare Chat Assistant
+    </div>
+
+    <div id="chatMessages" aria-live="polite">
+      <div class="message bot">
+        Hello! Welcome to MediCare AI.
+
+        Tell me your symptoms or health question.
+
+        I can provide educational information about possible causes,
+        symptoms, tests, and general care.
+
+        What health concern would you like to discuss?
+      </div>
+    </div>
+
+    <div class="quick-questions">
+      <button onclick="askQuestion('I have common cold and sneezing')">Common Cold</button>
+      <button onclick="askQuestion('I have headache')">Headache</button>
+      <button onclick="askQuestion('I have knots or a lump on my neck')">Neck Lump</button>
+      <button onclick="askQuestion('I have vomiting and nausea')">Vomiting</button>
+      <button onclick="askQuestion('I have ear pain')">Ear Pain</button>
+      <button onclick="askQuestion('I have blurred vision')">Blurred Vision</button>
+      <button onclick="askQuestion('I have stomach pain')">Stomach Pain</button>
+      <button onclick="askQuestion('I have fever')">Fever</button>
+      <button onclick="askQuestion('I have cough')">Cough</button>
+    </div>
+
+    <div class="chat-input">
+      <input
+        type="text"
+        id="userInput"
+        placeholder="Describe your symptoms..."
+        aria-label="Describe your symptoms"
+      >
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <div style="text-align:right;margin-top:10px">
+    <button onclick="clearChat()">Clear Chat</button>
+  </div>
+</section>
+
+<section class="container" id="about">
+  <h2 class="section-title">What MediCare AI Provides</h2>
+
+  <div class="features">
+    <div class="feature-card">
+      <h3>🩺 Symptom Information</h3>
+      <p>Learn about common symptoms and possible health conditions.</p>
+    </div>
+
+    <div class="feature-card">
+      <h3>🔬 Medical Tests</h3>
+      <p>Understand which tests a healthcare professional may consider.</p>
+    </div>
+
+    <div class="feature-card">
+      <h3>💊 Treatment Education</h3>
+      <p>Learn general treatment approaches and medication safety.</p>
+    </div>
+
+    <div class="feature-card">
+      <h3>❤️ Health Guidance</h3>
+      <p>Explore general self-care and when to seek medical attention.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <h3>✚ MediCare AI</h3>
+  <p>Your health information companion.</p>
+  <p class="disclaimer">
+    Disclaimer: This website provides educational information only.
+    It does not diagnose diseases, prescribe medicines, or replace
+    professional medical advice. Always consult a qualified healthcare
+    professional for diagnosis and treatment.
+  </p>
+</footer>
+
+<script>
+const healthDatabase = [
+  {
+    name: "Common Cold",
+    keywords: ["cold", "common cold", "runny nose", "blocked nose",
+      "sneezing", "stuffy nose", "nasal congestion"],
+    possible: ["Common cold", "Allergic rhinitis", "Sinusitis", "Influenza"],
+    symptoms: ["Runny nose", "Sneezing", "Sore throat", "Mild cough"],
+    tests: ["Usually no tests are required", "Flu or COVID-19 testing if indicated"],
+    care: ["Drink fluids", "Rest adequately", "Try saline nasal spray"],
+    treatment: "Treatment is generally supportive. Ask a pharmacist or clinician about suitable symptom relief. Antibiotics do not treat ordinary viral colds."
+  },
+  {
+    name: "Headache",
+    keywords: ["headache", "head pain", "migraine", "pain in head", "heavy head"],
+    possible: ["Tension headache", "Migraine", "Sinus-related headache", "Dehydration", "Eye strain"],
+    symptoms: ["Head pain or pressure", "Light sensitivity", "Nausea", "Neck tightness"],
+    tests: ["Usually no tests for uncomplicated headache", "Neurological examination", "Brain imaging if clinically indicated"],
+    care: ["Rest in a quiet room", "Drink water", "Take screen breaks", "Maintain regular sleep"],
+    treatment: "Treatment depends on the cause and your medical history. Ask a healthcare professional before using pain medicines."
+  },
+  {
+    name: "Neck Knots or Lumps",
+    keywords: ["neck knot", "knots on neck", "neck lump", "lump in neck",
+      "neck swelling", "neck muscle knot", "tight neck", "neck stiffness"],
+    possible: ["Muscle tension or trigger point", "Swollen lymph node", "Muscle strain", "Thyroid enlargement", "Other neck conditions"],
+    symptoms: ["Small lump or tight area", "Neck stiffness", "Tenderness", "Pain when turning the head"],
+    tests: ["Physical examination", "Neck ultrasound if needed", "Blood tests if indicated"],
+    care: ["Avoid squeezing the lump", "Maintain comfortable posture", "Arrange an examination for a new or persistent lump"],
+    treatment: "Treatment depends on the cause. A growing, hard, or persistent neck lump should be assessed by a clinician."
+  },
+  {
+    name: "Vomiting",
+    keywords: ["vomiting", "vomit", "throwing up", "nausea", "feeling sick"],
+    possible: ["Gastroenteritis", "Food poisoning", "Gastritis", "Migraine", "Medication side effect"],
+    symptoms: ["Nausea", "Stomach cramps", "Diarrhea", "Loss of appetite", "Dehydration"],
+    tests: ["Blood tests if indicated", "Stool tests in selected cases", "Pregnancy test when relevant"],
+    care: ["Take small sips of oral rehydration solution", "Avoid large meals", "Try bland food when able", "Watch for dehydration"],
+    treatment: "Treatment depends on the cause. A clinician may consider anti-nausea medicine. Persistent vomiting needs medical assessment."
+  },
+  {
+    name: "Ear Pain",
+    keywords: ["ear pain", "earache", "pain in ear", "ear infection",
+      "blocked ear", "ear ringing", "ear discharge"],
+    possible: ["Middle-ear infection", "Outer-ear infection", "Earwax blockage", "Pressure changes", "Dental or jaw problems"],
+    symptoms: ["Ear pain", "Blocked sensation", "Reduced hearing", "Ear discharge", "Fever"],
+    tests: ["Ear examination", "Hearing test if indicated"],
+    care: ["Keep the ear dry", "Do not insert cotton buds", "Avoid unprescribed ear drops"],
+    treatment: "Treatment depends on the cause. Sudden hearing loss needs urgent medical assessment."
+  },
+  {
+    name: "Blurred Vision",
+    keywords: ["blurred vision", "blurry vision", "blurry eyes", "vision blur",
+      "cannot see clearly", "unclear vision", "double vision"],
+    possible: ["Refractive error", "Dry eyes", "Eye strain", "Migraine-related visual symptoms", "Eye or neurological disease"],
+    symptoms: ["Hazy vision", "Difficulty focusing", "Headache", "Eye discomfort", "Double vision"],
+    tests: ["Visual acuity test", "Eye examination", "Refraction test", "Eye pressure measurement if indicated"],
+    care: ["Do not drive while vision is blurred", "Avoid rubbing your eyes", "Arrange an eye examination"],
+    treatment: "Treatment depends on the cause. Sudden blurred vision, especially in one eye, requires urgent medical assessment."
+  },
+  {
+    name: "Stomach Pain",
+    keywords: ["stomach pain", "abdominal pain", "stomach ache", "belly pain", "gas pain", "stomach cramps"],
+    possible: ["Indigestion", "Gastritis", "Gastroenteritis", "Constipation", "Other abdominal conditions"],
+    symptoms: ["Abdominal cramps", "Bloating", "Nausea", "Vomiting", "Bowel changes"],
+    tests: ["Physical examination", "Blood tests if indicated", "Urine tests", "Ultrasound if needed"],
+    care: ["Drink fluids", "Eat small meals if tolerated", "Avoid foods that worsen symptoms"],
+    treatment: "Treatment depends on the location and cause. Severe or persistent abdominal pain needs medical assessment."
+  },
+  {
+    name: "Fever",
+    keywords: ["fever", "high temperature", "body temperature", "chills", "feeling hot"],
+    possible: ["Viral infection", "Influenza", "Dengue", "Malaria", "Other infections"],
+    symptoms: ["Raised temperature", "Chills", "Body aches", "Fatigue", "Headache"],
+    tests: ["Clinical examination", "CBC if indicated", "Dengue or malaria tests depending on exposure and symptoms"],
+    care: ["Drink fluids", "Rest", "Monitor temperature", "Seek medical advice if fever persists or worsens"],
+    treatment: "Treatment depends on the cause. Do not self-start antibiotics or other prescription medicines."
+  },
+  {
+    name: "Cough",
+    keywords: ["cough", "dry cough", "wet cough", "phlegm", "sore throat"],
+    possible: ["Viral respiratory infection", "Allergies", "Asthma", "Acid reflux", "Other respiratory conditions"],
+    symptoms: ["Throat irritation", "Coughing", "Mucus", "Chest discomfort"],
+    tests: ["Clinical examination", "Chest X-ray if indicated", "Other respiratory tests if needed"],
+    care: ["Drink fluids", "Avoid smoke", "Rest", "Seek assessment for persistent cough"],
+    treatment: "Treatment depends on the cause. A clinician can advise whether cough medicine is appropriate."
+  }
+];
+
+const emergencyKeywords = [
+  "chest pain", "difficulty breathing", "cannot breathe",
+  "unconscious", "face drooping", "slurred speech",
+  "weakness on one side", "vomiting blood", "severe bleeding",
+  "sudden vision loss", "loss of vision", "sudden blurred vision",
+  "cannot see suddenly", "sudden hearing loss", "seizure",
+  "overdose", "suicidal"
+];
+
+function addMessage(text, type) {
+  const messages = document.getElementById("chatMessages");
+  const div = document.createElement("div");
+  div.className = "message " + type;
+  div.textContent = text;
+  messages.appendChild(div);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+function getReport(message) {
+  const text = message.toLowerCase();
+  const matches = healthDatabase.filter(item =>
+    item.keywords.some(keyword => text.includes(keyword))
+  );
+
+  if (!matches.length) {
+    return "I could not confidently match your description to my current health information.\n\nPlease describe your symptoms in more detail, including where you feel them, how long they have lasted, and whether they are getting worse.\n\nIf you are concerned, contact a healthcare professional.";
+  }
+
+  let report = "HEALTH INFORMATION REPORT\n";
+  report += "------------------------------\n\n";
+
+  matches.forEach(item => {
+    report += "TOPIC: " + item.name + "\n\n";
+    report += "Possible causes (not a diagnosis):\n";
+    report += item.possible.map(x => "• " + x).join("\n") + "\n\n";
+
+    report += "Associated symptoms:\n";
+    report += item.symptoms.map(x => "• " + x).join("\n") + "\n\n";
+
+    report += "Tests a doctor may consider:\n";
+    report += item.tests.map(x => "• " + x).join("\n") + "\n\n";
+
+    report += "General care:\n";
+    report += item.care.map(x => "• " + x).join("\n") + "\n\n";
+
+    report += "Treatment information:\n" + item.treatment + "\n\n";
+    report += "------------------------------\n\n";
+  });
+
+  report += "MEDICINE SAFETY:\n";
+  report += "I cannot diagnose or prescribe medicines or doses. ";
+  report += "Ask a qualified doctor or pharmacist before taking medication.\n\n";
+
+  report += "Please tell me how long you have had these symptoms and whether they are getting worse.";
+
+  return report;
+}
+
+function sendMessage() {
+  const input = document.getElementById("userInput");
+  const message = input.value.trim();
+
+  if (!message) return;
+
+  addMessage(message, "user");
+  input.value = "";
+
+  const text = message.toLowerCase();
+
+  const emergency = emergencyKeywords.some(keyword =>
+    text.includes(keyword)
+  );
+
+  if (emergency) {
+    addMessage(
+      "⚠️ WARNING: Your description may indicate a medical emergency. Please seek emergency medical care immediately. In India, call 112. Do not wait for an online assessment.",
+      "bot"
+    );
+    return;
+  }
+
+  addMessage(getReport(message), "bot");
+}
+
+function askQuestion(question) {
+  document.getElementById("userInput").value = question;
+  sendMessage();
+}
+
+function clearChat() {
+  document.getElementById("chatMessages").innerHTML =
+    '<div class="message bot">Chat cleared. Hello! What health concern can I help you understand?</div>';
+}
+
+document.getElementById("userInput").addEventListener("keydown", function(event) {
+  if (event.key === "Enter") sendMessage();
+});
+</script>
+
+</body>
+</html>
